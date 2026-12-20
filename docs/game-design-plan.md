@@ -4,7 +4,7 @@ Dec 20, 2026 · Mark · Live version: https://claude.ai/artifact/FB96KsvV4qw6UYS
 
 ## Summary
 
-You start in the 1760s–70s with the colonies still part of the British Empire. Playing the colonists, you push the Revolution meter up until the colonies break away and raise their own flag. Playing the British, you try to keep the colonies happy, and if they rebel anyway, you fight to win them back before the people at home give up. The campaign is turn-based, like Empire: Total War or Sid Meier’s Colonization. Battles on land and sea are real-time, in the style of Ultimate General and Ultimate Admiral, or can be auto-resolved.
+You start in 1763, right after the French and Indian War, with the colonies still part of the British Empire. Playing the colonists, you push the Revolution meter up until the colonies break away and raise their own flag. Playing the British, you try to keep the colonies happy, and if they rebel anyway, you fight to win them back before the people at home give up. The campaign is turn-based, like Empire: Total War or Sid Meier’s Colonization. Battles on land and sea are real-time, in the style of Ultimate General and Ultimate Admiral, or can be auto-resolved.
 
 **How to read this doc:** anything marked **(guess)** is my idea, not something you told me. Change it, delete it, or comment on it. Questions for you are at the bottom.
 
@@ -83,7 +83,22 @@ Every unit has **morale** as well as health **(guess)**. Units that lose morale 
 
 ## Core game loop
 
-All turns happen on the campaign map, like a turn in Empire: Total War or Colonization. You do everything you want, press End Turn, then the computer sides take theirs. One turn is one season **(guess)**. Each turn:
+All turns happen on the campaign map, like a turn in Empire: Total War or Colonization. You do everything you want, press End Turn, then the computer sides take theirs. **One turn is one month**, so 1763 to 1783 is about 240 turns.
+
+**Travel time feels real, but shorter.** Armies and ships take as many turns to get somewhere as the real trip would, cut down for gameplay **(guess at the numbers)**:
+
+| Trip | Real life (approx.) | In game |
+| --- | --- | --- |
+| Army, Boston to New York by road (about 210 miles) | 2 to 3 weeks | 1 turn |
+| Army, New York to Philadelphia (about 95 miles) | 1 week | 1 turn, with moves left over |
+| Army, Philadelphia to Charleston (about 650 miles) | 6 to 8 weeks | 3 turns |
+| Army through wilderness, e.g. to Quebec | Months | 3 to 5 turns, with losses |
+| Ship, Boston to Charleston | 1 to 2 weeks | 1 turn |
+| Ship, Britain to America | 6 to 10 weeks | 2 to 3 turns |
+
+Roads, rivers, mud season, and winter change speed. Cavalry is faster, artillery and supply wagons slower.
+
+Each turn:
 
 1. **Start of turn:** collect money, recruits, and supplies. Read reports and any historical events that fire.
 2. **Govern:** set taxes, pass laws, build, recruit, appoint generals.
@@ -160,12 +175,12 @@ The winner loses fewer men; the loser retreats and may lose guns and flags. Auto
 
 | Mode | What it is |
 | --- | --- |
-| American Campaign | Start in the 1760s as loyal colonies. Build the Revolution meter, declare independence, then win the war. Loosely historical: real events show up, but you can change what happens. |
+| American Campaign | Start in 1763, after the French and Indian War, as loyal colonies. Build the Revolution meter, declare independence, then win the war. Loosely historical: real events show up, but you can change what happens. |
 | British Campaign | Same start. Keep the colonies happy, or if they rebel, win them back before Home Support runs out. |
 | Historical Battles | Play famous battles on their own with the real armies: Bunker Hill, Long Island, Trenton, Saratoga, Cowpens, Guilford Courthouse, Yorktown **(guess at the list)**. |
 | Skirmish | Pick a map, sides, army size, and fight. Good for practice. |
 
-Multiplayer is left out of the first versions **(guess)**; it adds a lot of work.
+Multiplayer is planned for later, after single player works. We’ll keep it in mind while building so it’s easier to add.
 
 ## First prototype
 
@@ -203,13 +218,8 @@ Battle first because it is the hardest and most fun part, so we find problems ea
 | ElevenLabs | Voices (officer orders, narrator), musket and cannon sounds |
 | GitHub (RevolutionGame repo) | Saves the project and its history |
 
-**Ready-made assets:** to move faster, we can start with free or paid 3D models, animations, and sounds from online stores like Fab (Unreal’s store) and Mixamo (free animations), then swap in our own Tripo and Blender models later. You don’t have to; it just saves time early on.
+**All our own art.** We make every model, animation, and sound ourselves with Tripo, Blender, and ElevenLabs, not from stores. Early on we may use plain blocks or simple shapes as stand-ins while the real models are being made.
 
 ## Questions for Mark
 
-Answered on Dec 20: turns on the campaign map like Empire: Total War or Colonization, the Revolution meter, Ultimate General-style battles, branching historical events, Boston 1775 as the first prototype, and saving this plan to GitHub.
-
-- [ ] Is one turn = one season OK, or do you want months or years?
-- [ ] Should the full campaign start in 1763 (end of the French and Indian War) or closer to 1770?
-- [ ] Is it OK to start with ready-made models and animations, then replace them later?
-- [ ] Is multiplayer something you want someday, or single player only?
+All first-round questions are answered (Dec 20). Decisions: turns on the campaign map, one month per turn with realistic travel time, campaign starts 1763, the Revolution and Home Support meters, Ultimate General-style battles, branching historical events, Boston 1775 prototype, all our own art, multiplayer later. New questions will be added here as they come up.
