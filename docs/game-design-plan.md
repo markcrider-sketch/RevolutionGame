@@ -1,0 +1,215 @@
+# Revolution game design plan (v1)
+
+Dec 20, 2026 · Mark · Live version: https://claude.ai/artifact/FB96KsvV4qw6UYS5Th4iRt
+
+## Summary
+
+You start in the 1760s–70s with the colonies still part of the British Empire. Playing the colonists, you push the Revolution meter up until the colonies break away and raise their own flag. Playing the British, you try to keep the colonies happy, and if they rebel anyway, you fight to win them back before the people at home give up. The campaign is turn-based, like Empire: Total War or Sid Meier’s Colonization. Battles on land and sea are real-time, in the style of Ultimate General and Ultimate Admiral, or can be auto-resolved.
+
+**How to read this doc:** anything marked **(guess)** is my idea, not something you told me. Change it, delete it, or comment on it. Questions for you are at the bottom.
+
+## Factions
+
+Two playable sides, each with a different way to win. Other nations and groups are run by the computer.
+
+| Faction | Playable | Strengths | Weaknesses | How they win |
+| --- | --- | --- | --- | --- |
+| American Patriots | Yes | Cheap militia, home ground, riflemen, can recruit anywhere friendly | Little money, short enlistments, few cannon, weak navy | Survive and keep the army alive until Britain gives up, or win a big victory that brings in France **(guess)** |
+| British Crown | Yes | Professional regulars, strong navy, lots of money, Hessian hires | Long supply line from Britain, troops are expensive to replace, war gets unpopular at home | Crush the Continental Army and take back the colonies before patience in London runs out **(guess)** |
+| France | No (ally) | Navy, money, regulars | Joins only after a big American win | Joins the Americans mid-war |
+| Spain, Netherlands | No | Money, side fronts | Minor role | Join later, distract Britain **(guess)** |
+| Loyalists | No | Local troops for Britain | Weak if Patriots hold the area | Fight with the British |
+| Native nations (e.g. Iroquois) | No | Raids, scouting | Split between sides | Pick a side based on diplomacy **(guess)** |
+
+The Americans start as loyal British colonies, allied with the Crown. They only become a separate faction once they declare independence (see the Revolution meter below).
+
+## The Revolution meter
+
+One meter, 0 to 100, shows how much the colonists back the Revolution. It drives the whole campaign for both sides.
+
+**Before independence (both sides):**
+
+- The meter rises from taxes, troops quartered in homes, closed ports, arrests, trade limits, and incidents like a Boston Massacre.
+- It falls from lower taxes, good trade, fair courts, local self-rule, and bribes or favors to colonial leaders.
+- **Playing the colonists:** push it up. Once it passes a set mark (for example 70 **(guess)**), you can declare independence. Your regions switch to the new American flag, and loyal regions may stay British.
+- **Playing the British:** keep it low and the colonies happy and profitable. If it crosses the mark anyway, the colonies declare and the war starts.
+- The meter is tracked per region as well as overall **(guess)**, so Massachusetts can be boiling while Georgia stays calm.
+
+**After independence:**
+
+- **Americans** must keep the meter high. It is the people backing the war. If it drops low in a region, that region can revolt and go back to the British.
+- **British** now have a second meter, **Home Support**: how much the British public backs a long, costly war. Long wars, high losses, new taxes at home, and France joining push it down. If it hits zero, Parliament makes peace and the Americans win.
+- So both sides end up fighting the same way: win battles, but also win hearts.
+
+**Tools that move the meters (guess, to be balanced in testing):**
+
+| Action | Who uses it | Effect |
+| --- | --- | --- |
+| Taxes and laws | British, later Congress | Money now, meter moves |
+| Trade deals | Both | Money; good trade calms colonists |
+| Smuggling | Colonists | Money, dodges British taxes, raises meter if caught |
+| Piracy and privateers | Both | Raid enemy ships for money; hurts enemy trade |
+| Sedition (pamphlets, Sons of Liberty, newspapers) | Colonists | Raises meter in a region |
+| Propaganda and loyalist clubs | British | Lowers meter in a region |
+| Sabotage | Both | Burn supply depots, spike cannons, blow up powder |
+| Spies | Both | See enemy armies, steal plans, catch enemy agents |
+| Arrests and martial law | British | Stops unrest fast, but raises the meter later |
+| Diplomacy | Both | Win allies (France, Spain, Native nations) or keep them out |
+
+## Units
+
+Units follow a simple rock-paper-scissors. Line infantry beats militia in the open. Light troops and riflemen beat line infantry from cover. Cavalry beats anything caught out of formation. Artillery wrecks massed lines but dies if rushed.
+
+| Unit | Side | Role | Notes |
+| --- | --- | --- | --- |
+| Militia / Minutemen | American | Cheap fodder, defense | Fast to raise, can break and run |
+| Continental Line | American | Main battle line | Gets better as the war goes on (veterans, von Steuben drill) |
+| Riflemen (Morgan’s) | American | Long-range sniping | Kill officers; slow reload, no bayonets |
+| Light Dragoons | Both | Scouting, chasing | Small numbers in this war |
+| British Regulars (Redcoats) | British | Main battle line | Best volley fire and bayonet charge |
+| Grenadiers | British | Elite shock troops | Expensive |
+| Light Infantry | British | Skirmish, flanking | Fights in loose order |
+| Hessian Jägers | British | Rifles, scouting | Hired troops |
+| Hessian Fusiliers | British | Line infantry | Hired, cost gold not men |
+| Highlanders | British | Tough line infantry | Good morale **(guess)** |
+| Loyalist Rangers | British | Raiding, local defense | Recruited in loyal regions |
+| Native warriors | Either (ally) | Ambush, forests | Only through diplomacy |
+| Field artillery (3, 6 pdr) | Both | Support | Needs a crew and horses |
+| Siege guns, mortars | Both | Forts and towns | Very slow |
+| French Regulars | American (ally) | Line infantry | Only after France joins |
+| Ships (frigate, ship of the line) | Both | Campaign map and naval battles | Move armies, blockade ports, fight real-time sea battles **(guess)** |
+
+Every unit has **morale** as well as health **(guess)**. Units that lose morale retreat or rout, like real battles of the time, so flanking and shock matter more than wiping units out.
+
+## Core game loop
+
+All turns happen on the campaign map, like a turn in Empire: Total War or Colonization. You do everything you want, press End Turn, then the computer sides take theirs. One turn is one season **(guess)**. Each turn:
+
+1. **Start of turn:** collect money, recruits, and supplies. Read reports and any historical events that fire.
+2. **Govern:** set taxes, pass laws, build, recruit, appoint generals.
+3. **Politics and covert work:** diplomacy, trade deals, spies, sabotage, sedition, privateers.
+4. **Move:** march armies and sail fleets. Moving into an enemy army or fleet starts a battle.
+5. **Battle:** choose “Fight it myself” (real-time) or “Auto-resolve”. Results return to the map right away.
+6. **End turn:** the Revolution meter and Home Support update, then the other sides move.
+
+Winter is special **(guess)**: armies outside towns lose men to cold and desertion, like Valley Forge. Most fighting happens spring to fall.
+
+## Campaign map
+
+A 3D map of eastern North America, Quebec down to Georgia, plus small off-map boxes for Britain, France, and the Caribbean **(guess)**. It is split into about 40 regions **(guess)** (for example Massachusetts Bay, New York City, the Hudson Valley, Philadelphia, Charleston).
+
+**Regions.** Each region has a town or city, a loyalty level (Patriot, Neutral, Loyalist), and buildings. Loyalty affects taxes, recruits, and revolts. Holding a region with the wrong loyalty costs troops to keep order.
+
+**Resources (guess):**
+
+| Resource | What it does | Where it comes from |
+| --- | --- | --- |
+| Money | Pays for troops and buildings | Taxes, trade, foreign loans |
+| Manpower | Recruits for new units | Population of friendly regions |
+| Supplies | Keeps armies fed and armed | Farms, ports, captured depots |
+| Gunpowder | Needed for artillery and big battles | Imports, mills, captured stores |
+| War Support | Win or lose meter | Battles, events, choices |
+
+**Government.** Americans manage the Continental Congress: pass resolutions, pick generals, and argue with the states for money. British manage Parliament and the King’s ministers: ask for more troops and money, but each request costs War Support **(guess)**. Generals are characters with traits (Washington, Greene, Howe, Cornwallis, Burgoyne).
+
+**Diplomacy.** Like Civilization: a screen with each nation and Native nation, their attitude toward you, and deal options (alliance, trade, loans, raids, peace). France, Spain, and the Netherlands only join after certain triggers, like a big victory **(guess)**.
+
+**Navy.** Fleets move troops along the coast, blockade ports, escort trade, and hunt privateers. Whoever controls the sea near a port gets supplies through. When fleets meet you can fight the sea battle yourself (see Naval battles) or auto-resolve it.
+
+## Land battles
+
+Land battles play like Ultimate General: Civil War and Gettysburg: a 3D overhead view of a big, real-looking battlefield, where you command brigades and regiments, not single soldiers. You give a unit a goal and it carries it out on its own.
+
+- **Camera:** free overhead camera you can pan, zoom from map view down to the troops, and rotate. A clean map-style view when zoomed far out.
+- **Control:** drag to set where a unit goes and which way it faces. Units march, form line, and fire by themselves. You choose when to charge, hold, retreat, or fall back to cover. Generals give nearby units a morale and command bonus; units far from a general act slower.
+- **Fog of war:** you only see enemies your units can see. Scouts and cavalry reveal more. Last-known enemy positions show as faded markers.
+- **Line of sight and terrain:** hills block sight and give a firing and morale bonus. Woods give cover but break formations. Stone walls, fences, farms, and redoubts are strong points. Rivers slow units; bridges and fords are key spots.
+- **Unit stats:** men, morale, condition (tiredness), ammo, and experience. Units that run low on ammo or get tired fight worse. Morale breaks cause retreats and routs.
+- **Battlefield detail:** musket smoke that hangs and blocks sight, cannon fire with solid shot and canister, flags, drums and fifes, officer shouts, wounded, and destroyed terrain.
+- **Win by:** holding key points when time runs out, or breaking the enemy army. Big battles can run over more than one phase or day.
+- **Back to the map:** losses, captured guns, and veteran gains carry over to the campaign.
+
+## Naval battles
+
+Sea battles play like Ultimate Admiral: Age of Sail: a 3D view of sailing ships where wind direction matters.
+
+- **Control:** give each ship or squadron a course and target; the crew handles the sails and guns.
+- **Wind:** ships are fast with the wind behind them and slow or stuck sailing into it. Getting the weather gauge (upwind) is a big advantage.
+- **Firing:** broadsides from the side of the ship. Choose round shot (hull), chain shot (sails), or grape (crew).
+- **Damage:** hull, sails, masts, crew, and fires. Ships can sink, strike their colors, or be boarded and captured.
+- **Fog of war and weather:** smoke, rain, and night limit what you can see **(guess)**.
+- **Ship types:** sloops, brigs, frigates, ships of the line, privateers, plus coastal forts and gunboats.
+
+## Historical events
+
+Real events are queued on a timeline (Stamp Act, Boston Massacre, Boston Tea Party, Lexington and Concord, Declaration of Independence, Saratoga, French alliance, Valley Forge, Yorktown, and more). Each event checks the state of the game before it fires.
+
+- Events can fire early, late, change, or not happen at all, based on what the player has done. For example, if the British keep taxes low, the Tea Party may never happen. If the Americans lose at Saratoga, France may not join.
+- Many events give a choice with different results. Each choice can unlock or cancel later events, so the story branches.
+- Historical generals and leaders appear around their real dates, but can die, be captured, or be replaced.
+
+## Auto-resolve
+
+Auto-resolve gives a quick result using a simple score, with a bit of luck. Before you choose, the game shows the odds (for example “Likely victory, 70%”).
+
+Each side’s strength **(guess)** = troop numbers × unit quality × general’s skill × terrain bonus (defender on a hill or in a fort gets more) × supply level, plus a random roll of about 20%.
+
+The winner loses fewer men; the loser retreats and may lose guns and flags. Auto-resolve should be slightly worse than a good player fighting it, so playing battles yourself is rewarded **(guess)**.
+
+## Game modes
+
+| Mode | What it is |
+| --- | --- |
+| American Campaign | Start in the 1760s as loyal colonies. Build the Revolution meter, declare independence, then win the war. Loosely historical: real events show up, but you can change what happens. |
+| British Campaign | Same start. Keep the colonies happy, or if they rebel, win them back before Home Support runs out. |
+| Historical Battles | Play famous battles on their own with the real armies: Bunker Hill, Long Island, Trenton, Saratoga, Cowpens, Guilford Courthouse, Yorktown **(guess at the list)**. |
+| Skirmish | Pick a map, sides, army size, and fight. Good for practice. |
+
+Multiplayer is left out of the first versions **(guess)**; it adds a lot of work.
+
+## First prototype
+
+The first goal is a tiny, rough version that proves the two halves work together: **Boston 1775**. Ugly placeholder art is fine. Everything is built in Blueprints, no C++ **(guess)**.
+
+**What’s in it:**
+
+- A small campaign map of eastern Massachusetts with 5 regions: Boston, Charlestown, Cambridge, Lexington, Concord.
+- Play as either side. One money resource only. 4 unit types: militia, Continental line, British regulars, one cannon.
+- Turns: move armies between regions, recruit, end turn. Simple computer opponent that attacks or defends.
+- One real-time battle map (a hill with a redoubt, like Bunker Hill), roughly 6 units per side, with move, volley, charge, and morale.
+- Auto-resolve button that uses the formula above.
+- Starts in April 1775 with the Revolution meter already past the mark, so the war begins on turn 1. Win by holding Boston after 8 turns.
+
+**Build order:**
+
+- [ ] 1\. Battle first: one soldier model moving and firing on a flat map
+- [ ] 2\. Groups of soldiers in formation, select and order them like Sudden Strike
+- [ ] 3\. Musket volleys, damage, morale, retreat
+- [ ] 4\. The Bunker Hill-style battle map
+- [ ] 5\. Campaign map with 5 regions, armies, turns
+- [ ] 6\. Link them: armies meeting on the map open the battle, results come back
+- [ ] 7\. Auto-resolve
+- [ ] 8\. Simple computer opponent
+
+Battle first because it is the hardest and most fun part, so we find problems early **(guess)**.
+
+## Tools
+
+| Tool | Used for |
+| --- | --- |
+| Unreal Engine 5.9 (Blueprints) | The game itself: maps, battles, menus |
+| Tripo | Quick 3D models: soldiers, cannons, buildings, trees **(needs API credits, currently 0)** |
+| Blender | Clean up Tripo models, set up skeletons for animation |
+| ElevenLabs | Voices (officer orders, narrator), musket and cannon sounds |
+| GitHub (RevolutionGame repo) | Saves the project and its history |
+
+**Ready-made assets:** to move faster, we can start with free or paid 3D models, animations, and sounds from online stores like Fab (Unreal’s store) and Mixamo (free animations), then swap in our own Tripo and Blender models later. You don’t have to; it just saves time early on.
+
+## Questions for Mark
+
+Answered on Dec 20: turns on the campaign map like Empire: Total War or Colonization, the Revolution meter, Ultimate General-style battles, branching historical events, Boston 1775 as the first prototype, and saving this plan to GitHub.
+
+- [ ] Is one turn = one season OK, or do you want months or years?
+- [ ] Should the full campaign start in 1763 (end of the French and Indian War) or closer to 1770?
+- [ ] Is it OK to start with ready-made models and animations, then replace them later?
+- [ ] Is multiplayer something you want someday, or single player only?
