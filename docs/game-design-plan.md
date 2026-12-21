@@ -81,6 +81,140 @@ Units follow a simple rock-paper-scissors. Line infantry beats militia in the op
 
 Every unit has **morale** as well as health **(guess)**. Units that lose morale retreat or rout, like real battles of the time, so flanking and shock matter more than wiping units out.
 
+## Generals
+
+Every army needs a general. Each side has general slots, and more slots open as the war grows or your government grants higher ranks.
+
+- **In the campaign:** appoint, promote, move, or dismiss generals from the campaign screen. Americans need Congress to approve top appointments; the British need London’s approval. Generals can be wounded, killed, captured, or traded in prisoner swaps.
+- **In battle:** a general appears on the field. Units near him fight better, rally faster, and follow orders sooner. Losing him hurts the whole army’s morale.
+- **In skirmish and historical battles:** pick from historical generals or make your own. Better generals cost more points.
+- **Traits and skills:** each general has Command (how many units he leads well), Tactics, Logistics (supply and march speed), and Inspiration (morale), plus traits like “Aggressive”, “Cautious”, “Beloved by militia”, or “Feuds with Congress”. Generals gain experience and new traits from battles.
+
+**Historical generals (first list):**
+
+| American and allied | British and German |
+| --- | --- |
+| George Washington | Thomas Gage |
+| Nathanael Greene | William Howe |
+| Daniel Morgan | Henry Clinton |
+| Henry Knox (artillery) | Charles Cornwallis |
+| Benedict Arnold (can switch sides) | John Burgoyne |
+| Horatio Gates | Guy Carleton |
+| Anthony Wayne | Banastre Tarleton (cavalry) |
+| Francis Marion (raids) | Wilhelm von Knyphausen (Hessian) |
+| Marquis de Lafayette (French) | Friedrich von Riedesel (Brunswick) |
+| Comte de Rochambeau (French) | Patrick Ferguson (rifles) |
+
+## Unit experience
+
+Units rank up as they fight and drill: **Recruit, Trained, Seasoned, Veteran, Elite**. Each rank raises their skills a little.
+
+| Skill | What it changes |
+| --- | --- |
+| Aim | Chance to hit |
+| Reload | Time between shots |
+| Melee | Bayonet and hand-to-hand fighting |
+| Discipline | Morale, holding formation under fire |
+| Stamina | How long they march and fight before tiring |
+
+- Units gain experience from battles, and also from drilling in camp over the winter (a von Steuben-style drill event can boost the whole Continental Army).
+- Replacing losses with new recruits waters down a unit’s experience, so keeping veterans alive matters.
+- Elite units can earn a battle honor (a ribbon on their flag) that gives a small permanent bonus **(guess)**.
+
+## Weapons
+
+The weapon a unit carries sets its range, accuracy, reload time, and melee strength. Real numbers come from historical sources, then get scaled for play. **Game rule (guess):** keep the real ratios between weapons (a rifle out-ranges a musket about 2.5 to 1, a musket reloads about 3 times faster than a rifle), but shrink distances to about 2/3 so battles fit on screen.
+
+**Small arms (real figures approximate):**
+
+| Weapon | Used by | Real effective range | Real rate of fire | Bayonet | In-game role |
+| --- | --- | --- | --- | --- | --- |
+| Brown Bess musket (.75) | British, early Americans | \~80–100 yd | 3–4 shots/min (drilled troops) | Yes | Standard line infantry |
+| Charleville musket (.69) | French, Americans (imported) | 80–150 yd | 2–3 shots/min | Yes | Line infantry, a bit more accurate |
+| Colonial-made muskets | American militia, Continentals | \~80 yd | 2–3 shots/min | Sometimes | Cheaper, uneven quality |
+| Fowling piece (hunting gun) | Militia | \~50–80 yd | 2 shots/min | No | Cheap, weak in melee |
+| Pennsylvania long rifle (\~.45) | American riflemen | \~200–300 yd | \~1 shot/min | No | Sniper: picks off officers and gun crews |
+| Jäger rifle (\~.60) | Hessian Jägers | \~200 yd | \~1 shot/min | Short sword | Sniper and scout |
+| Pattern 1776 rifle (.62) | British light companies | \~200 yd | \~1 shot/min | Yes | Rare skirmisher rifle |
+| Ferguson rifle (breech-loader) | Ferguson’s corps | \~100–200 yd | 4–6 shots/min | Yes | Very rare elite skirmisher |
+| Cavalry carbine | Dragoons | \~50 yd | 2 shots/min | No | Dismounted fire |
+| Pistol | Officers, cavalry | \~20 yd | 1 shot, then melee | No | Close defense |
+| Sabre, sword, spontoon, tomahawk | Cavalry, officers, sergeants, Native warriors | Melee | — | — | Charges, hand-to-hand |
+
+**Artillery (real figures approximate):**
+
+| Gun | Real effective range | Ammunition | In-game role |
+| --- | --- | --- | --- |
+| 3-pounder (“grasshopper”) | \~800 yd | Round shot, canister | Light, keeps up with infantry |
+| 6-pounder field gun | \~1,000 yd | Round shot, canister | Main field gun |
+| 12-pounder | \~1,000+ yd | Round shot, canister | Heavy field gun, slow |
+| Howitzer (5.5–8 in) | \~750 yd | Exploding shell, canister | Fires over walls and hills |
+| Mortar (8–13 in) | \~750 yd | Exploding shell | Sieges only |
+| 18- and 24-pounder siege guns | \~1,000 yd | Round shot, hot shot | Breaking forts, firing at ships |
+
+Canister (a can of musket balls, like a giant shotgun) is used at short range, roughly the last 300–400 yards **(guess)**.
+
+Sources: [List of infantry weapons in the American Revolution](https://en.wikipedia.org/wiki/List_of_infantry_weapons_in_the_American_Revolution), [Revolutionary War Artillery (National Park Service)](https://www.nps.gov/york/learn/historyculture/revolutionary-war-artillery.htm). Some figures are from general knowledge and will be checked before balancing.
+
+## Unit costs
+
+Every unit costs a different amount, based on its men, weapons, and training.
+
+- **Skirmish and historical battles:** you get a point budget and buy units. Upgrades (better weapons, higher rank, a famous general) cost extra points.
+- **Campaign:** a unit costs money and manpower to raise, weapons from your armory to equip, time to train, and money every month to keep (upkeep).
+
+**Example skirmish prices (guess, to be balanced):**
+
+| Unit | Points |
+| --- | --- |
+| Militia (fowling pieces) | 150 |
+| Continental line (muskets) | 400 |
+| British regulars (Brown Bess) | 450 |
+| Hessian fusiliers | 425 |
+| Light infantry | 450 |
+| Grenadiers | 600 |
+| Riflemen / Jägers | 500 |
+| Light dragoons | 550 |
+| 6-pounder gun and crew | 500 |
+| Each rank up | +15% |
+| Famous general | 300–800 |
+
+## Arms, economy, and supply
+
+The goal: you feel in charge of a wartime economy, but you never count muskets one by one. Big decisions are yours; routine work is automatic unless you want to step in.
+
+**Raising an army in the campaign, in four steps:**
+
+1. **Recruit** men: costs money and manpower. Choose volunteers (cheaper, better morale, slow), enlistment bounties (faster, costs more money), or conscription/draft (fast, but lowers the Revolution meter or Home Support).
+2. **Arm** them from your **Armory**, which holds stocks of muskets, rifles, cannon, and gunpowder. If the right weapons aren’t in stock, the unit waits or gets lesser weapons (militia with fowling pieces instead of muskets).
+3. **Train** them in a camp for a set number of months to reach Trained rank. Rushing them out leaves them as Recruits.
+4. **Keep** them: every unit costs money and supplies each month (upkeep).
+
+**Getting weapons into the Armory:**
+
+| Source | Who | How it works |
+| --- | --- | --- |
+| Build them | Both | Regions with gunsmiths, foundries, and powder mills make a steady trickle each month. Upgrade the buildings for more. |
+| Buy them | Both | Order from Europe. Arrives after a few turns by ship; can be lost to blockades and raids. |
+| Smuggle them | Americans | Cheaper secret buys (e.g. through French and Dutch islands in the Caribbean), with a risk of being caught. |
+| Capture them | Both | Win battles, raid depots, or seize forts (like Fort Ticonderoga’s cannon). |
+| Foreign aid | Americans | France and Spain send arms and money as diplomacy improves, even before they openly join. |
+
+**Supply:**
+
+- Armies draw supplies from friendly regions, depots, and wagon trains. A supply line shows on the map.
+- Out of supply, armies lose men to hunger and desertion, and morale drops each month. Winter makes it worse.
+- Cutting the enemy’s supply lines (raids, blockades, burning depots) is a real way to win.
+- Ammunition used in battle comes back out of the army’s supply. An army low on powder fights worse.
+
+**Keeping it fun, not a chore:**
+
+- **Unit templates:** set up “Continental Line regiment” once and the game recruits, arms, and trains it in one click.
+- **Auto-replenish:** units refill losses and ammo by themselves when in supply (can be turned off).
+- **Advisors** warn you about problems (“Washington’s army runs out of powder in 2 months”) and suggest fixes.
+- **One economy screen** shows income, spending, and armory stocks at a glance, with simple sliders for taxes and spending.
+- Most of the time a turn should take a couple of minutes, with deeper menus there for players who want them.
+
 ## Core game loop
 
 All turns happen on the campaign map, like a turn in Empire: Total War or Colonization. You do everything you want, press End Turn, then the computer sides take theirs. **One turn is one month**, so 1763 to 1783 is about 240 turns.
